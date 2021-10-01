@@ -49,6 +49,36 @@ latest:
   call-by-name evaluation to manage duplication of sub-graphs without
   actually duplicating them.
 
+### In call-by-need, left-to-right call-by-value, and right-to-left call-by-value modes
+
+The token triggers rewrites as it travels around a graph. At the end
+of a successful execution of the abstract machine, the token is at the
+bottom of the graph that represents the evaluation result of the given lambda-term.
+
+For example, given a lambda-term
+`(((λ f. λ x. (f x)) (λ w. w)) (λ z. z))`, execution of the abstract
+machine yields the graph representation of the lambda-term `(λ z. z)`.
+
+The behaviour of the abstract machine is formally presented in
+[Muroya & Ghica, LMCS 2019].
+
+### In call-by-name mode
+
+The token never triggers rewrites, and simply travels around a
+graph. At the end of a successful execution of the abstract machine,
+the token indicates a sub-graph that corresponds to the evaluation
+result of the given lambda-term.
+
+For example, given a lambda-term
+`(((λ f. λ x. (f x)) (λ w. w)) (λ z. z))`, execution of the abstract
+machine yields precisely the same graph representation of the
+lambda-term, with the token stopping at the root of the sub-graph that
+represents `(λ z. z)`.
+
+The behaviour of the abstract machine can be found in
+[Muroya & Ghica, LMCS 2019, Fig. 17]. It is an adaptation of the *Jumping
+Abstract Machine* of [Danos & Regnier, ENTCS 1996].
+
 ## For more information
 
 ### Developers
@@ -63,6 +93,13 @@ for functional programmers.
 (Don't worry, the bug that appeared in the talk has been fixed!)
 
 ### References
+- [Koko Muroya](http://www.cs.bham.ac.uk/~kxm538/) and [Dan
+R. Ghica](http://www.cs.bham.ac.uk/~drg/).
+**The Dynamic Geometry of Interaction Machine: a Token-Guided Graph
+Rewriter**.
+Logical Methods in Computer Science, 15(4), 2019.
+[[pdf](https://lmcs.episciences.org/5882/pdf)]
+This is an expanded version of the CSL'17 paper and the WPTE'17 paper.
 - [Koko Muroya](http://www.cs.bham.ac.uk/~kxm538/) and [Dan
 R. Ghica](http://www.cs.bham.ac.uk/~drg/).
 **The dynamic Geometry of Interaction machine: a call-by-need graph
